@@ -8,8 +8,9 @@ export const en: Dictionary = {
       "Tan A handles Korean and Chinese visas: tourist, 5-year multiple-entry, family visit, business, marriage and urgent visas. In-house translation, notarization and consular legalization – your whole application in one place. Offices in Hanoi, Da Nang and Ho Chi Minh City.",
   },
   topbar: {
-    since: "In operation since 2013",
-    offices: "Offices: Hanoi · Da Nang · Ho Chi Minh City",
+    services: "Korea & China visas · Certified translation, all in one place",
+    offices: "Hanoi · Da Nang · Ho Chi Minh City",
+    hotline: "Hotline",
   },
   nav: {
     items: [
@@ -287,7 +288,7 @@ export const en: Dictionary = {
   },
   network: {
     eyebrow: "Our offices",
-    title: "3 offices across North, Central and South\u00a0Vietnam",
+    title: "3 offices across\nNorth, Central and South Vietnam",
     subtitle: "Drop off and collect your documents in person at an office in each region. Not ready to visit? Get advice first by phone or Zalo.",
     regions: { hanoi: "North", danang: "Central", hcm: "South" },
     paracel: "Hoang Sa Is.",

@@ -24,7 +24,7 @@ export type Locale = "vi" | "en";
 export interface Dictionary {
   locale: Locale;
   meta: { title: string; description: string };
-  topbar: { since: string; offices: string };
+  topbar: { services: string; offices: string; hotline: string };
   nav: {
     items: { href: string; label: string }[];
     cta: string;

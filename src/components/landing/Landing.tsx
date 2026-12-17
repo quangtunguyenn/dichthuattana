@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  Clock3,
   Globe,
   MapPin,
   Phone,
@@ -67,26 +66,46 @@ const dotPattern =
 /* ---------- Header ---------- */
 
 function TopBar({ t }: { t: Dictionary }) {
+  const tb = t.topbar;
   return (
-    <div className="hidden border-b border-line bg-white text-sm text-muted md:block">
+    <div className="hidden bg-blue-950 text-[13px] text-white/70 md:block">
       <Container className="flex h-10 items-center justify-between gap-6">
-        <div className="flex items-center gap-6">
-          <span className="inline-flex items-center gap-2">
-            <Clock3 className="size-4 text-brand" aria-hidden />{" "}
-            {t.topbar.since}
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="size-4 text-brand" aria-hidden />{" "}
-            {t.topbar.offices}
+        <div className="flex min-w-0 items-center gap-5">
+          <span className="shrink-0 font-medium text-white">{tb.services}</span>
+          <span className="hidden items-center gap-2 truncate lg:inline-flex">
+            <MapPin className="size-3.5 shrink-0 text-[#ff5b60]" aria-hidden />
+            {tb.offices}
           </span>
         </div>
-        <a
-          href={`tel:${site.hotline2.tel}`}
-          className="inline-flex items-center gap-2 hover:text-brand"
-        >
-          <Phone className="size-4 text-brand" aria-hidden />{" "}
-          {site.hotline2.display}
-        </a>
+        <div className="flex shrink-0 items-center">
+          <a
+            href={`tel:${site.hotline2.tel}`}
+            className="inline-flex items-center gap-2 border-r border-white/15 pr-4 transition-colors hover:text-white"
+          >
+            <Phone className="size-3.5 text-[#ff5b60]" aria-hidden />
+            <span>
+              {tb.hotline} <b className="font-semibold text-white">{site.hotline2.display}</b>
+            </span>
+          </a>
+          <a
+            href={site.translationSite}
+            target="_blank"
+            rel="noopener"
+            className="hidden items-center gap-1.5 border-r border-white/15 px-4 transition-colors hover:text-white xl:inline-flex"
+          >
+            <Globe className="size-3.5" aria-hidden />
+            dichthuattana.com
+          </a>
+          <a
+            href={site.facebook}
+            target="_blank"
+            rel="noopener"
+            aria-label="Facebook"
+            className="ml-4 inline-flex transition-transform hover:scale-110"
+          >
+            <Image src="/images/communication.png" alt="" width={22} height={22} className="size-5.5" />
+          </a>
+        </div>
       </Container>
     </div>
   );
@@ -1300,7 +1319,6 @@ function Gallery({ t }: { t: Dictionary }) {
         <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow={n.eyebrow}
-            title={n.title}
             subtitle={n.subtitle}
           />
           <a

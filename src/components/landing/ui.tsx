@@ -1,10 +1,28 @@
 import Image from "next/image";
 
-export function Container({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
+export function Container({
+  className = "",
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}
+    >
+      {children}
+    </div>
+  );
 }
 
-export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+export function Eyebrow({
+  children,
+  light = false,
+}: {
+  children: React.ReactNode;
+  light?: boolean;
+}) {
   return (
     <p
       className={`text-base font-bold uppercase tracking-[0.08em] ${
@@ -24,7 +42,7 @@ export function SectionHeading({
   light = false,
 }: {
   eyebrow: string;
-  title: string;
+  title?: string;
   subtitle?: string;
   center?: boolean;
   light?: boolean;
@@ -32,11 +50,25 @@ export function SectionHeading({
   return (
     <div className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
       <Eyebrow light={light}>{eyebrow}</Eyebrow>
-      <h2 className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl ${light ? "text-white" : "text-blue-900"}`}>
-        {title}
-      </h2>
+      {title && (
+        <h2
+          className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl ${light ? "text-white" : "text-blue-900"}`}
+        >
+          {/* "\n" trong tiêu đề = xuống dòng bắt buộc; dòng sau giữ nguyên một hàng */}
+          {title.split("\n").map((line, i) => (
+            <span
+              key={i}
+              className={i ? `block sm:whitespace-nowrap ${center ? "" : "pl-8 sm:pl-14"}` : "block"}
+            >
+              {line}
+            </span>
+          ))}
+        </h2>
+      )}
       {subtitle && (
-        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${light ? "text-white/75" : "text-muted"}`}>
+        <p
+          className={`mt-4 text-base leading-relaxed sm:text-lg ${light ? "text-white/75" : "text-muted"}`}
+        >
           {subtitle}
         </p>
       )}
@@ -45,7 +77,16 @@ export function SectionHeading({
 }
 
 export function Logo({ className = "h-11 w-auto" }: { className?: string }) {
-  return <Image src="/img/logo.png" alt="Tân Á" width={505} height={267} priority className={className} />;
+  return (
+    <Image
+      src="/img/logo.png"
+      alt="Tân Á"
+      width={505}
+      height={267}
+      priority
+      className={className}
+    />
+  );
 }
 
 export const btn = {
