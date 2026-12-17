@@ -1,0 +1,55 @@
+import Image from "next/image";
+
+export function Container({ className = "", children }: { className?: string; children: React.ReactNode }) {
+  return <div className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
+}
+
+export function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return (
+    <p
+      className={`text-base font-bold uppercase tracking-[0.08em] ${
+        light ? "text-[#ff5b60]" : "text-brand"
+      }`}
+    >
+      {children}
+    </p>
+  );
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  subtitle,
+  center = false,
+  light = false,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  center?: boolean;
+  light?: boolean;
+}) {
+  return (
+    <div className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
+      <Eyebrow light={light}>{eyebrow}</Eyebrow>
+      <h2 className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl ${light ? "text-white" : "text-blue-900"}`}>
+        {title}
+      </h2>
+      {subtitle && (
+        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${light ? "text-white/75" : "text-muted"}`}>
+          {subtitle}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function Logo({ className = "h-11 w-auto" }: { className?: string }) {
+  return <Image src="/img/logo.png" alt="Tân Á" width={505} height={267} priority className={className} />;
+}
+
+export const btn = {
+  cta: "inline-flex items-center justify-center gap-2 rounded-lg bg-cta px-5 py-3 font-semibold text-white shadow-sm transition-colors hover:bg-cta-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cta",
+  outline:
+    "inline-flex items-center justify-center gap-2 rounded-lg border border-blue-900/20 bg-white px-5 py-3 font-semibold text-blue-900 transition-colors hover:border-blue hover:bg-blue-50",
+};
