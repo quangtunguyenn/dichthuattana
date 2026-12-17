@@ -5,6 +5,36 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 // Hiệu ứng cuộn chạy bằng IntersectionObserver + CSS transition.
 // Theo yêu cầu: KHÔNG kiểm tra prefers-reduced-motion, hiệu ứng luôn chạy.
 
+type IOCallback = (entry: IntersectionObserverEntry) => void;
+const observers = new Map<string, { io: IntersectionObserver; cbs: Map<Element, IOCallback> }>();
+
+/**
+ * Một IntersectionObserver dùng chung cho mọi phần tử có cùng tuỳ chọn, thay vì mỗi phần tử
+ * một observer (trang có hàng chục khối Reveal) -> ít đối tượng, ít callback rời rạc mỗi frame.
+ */
+function observe(el: Element, threshold: number, rootMargin: string, cb: IOCallback) {
+  const key = `${threshold}|${rootMargin}`;
+  let entry = observers.get(key);
+  if (!entry) {
+    const cbs = new Map<Element, IOCallback>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) cbs.get(e.target)?.(e);
+      },
+      { threshold, rootMargin },
+    );
+    entry = { io, cbs };
+    observers.set(key, entry);
+  }
+  const { io, cbs } = entry;
+  cbs.set(el, cb);
+  io.observe(el);
+  return () => {
+    cbs.delete(el);
+    io.unobserve(el);
+  };
+}
+
 /** Trả về true khi phần tử đã đi vào khung nhìn (chỉ kích hoạt một lần). */
 export function useInView<T extends Element>(threshold = 0.25, rootMargin = "0px 0px -10% 0px") {
   const ref = useRef<T>(null);
@@ -13,17 +43,13 @@ export function useInView<T extends Element>(threshold = 0.25, rootMargin = "0px
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold, rootMargin },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    const stop = observe(el, threshold, rootMargin, (entry) => {
+      if (entry.isIntersecting) {
+        setInView(true);
+        stop();
+      }
+    });
+    return stop;
   }, [threshold, rootMargin]);
 
   return [ref, inView] as const;
@@ -153,10 +179,24 @@ export function useScrollProgress<T extends HTMLElement>(start = 1, end = 0.25, 
       if (!raf) raf = requestAnimationFrame(loop);
     };
 
+    // Chỉ nghe cuộn khi phần tử ở gần khung nhìn (nới 50% chiều cao màn hình mỗi phía để giá trị
+    // kịp bắt kịp trước khi phần tử lộ ra). Ở xa thì không đọc layout mỗi lần cuộn.
+    let listening = false;
+    const stop = observe(el, 0, "50% 0px", (entry) => {
+      onScroll(); // đo lại lần cuối khi ra khỏi vùng, hoặc ngay khi vào vùng
+      if (entry.isIntersecting && !listening) {
+        listening = true;
+        window.addEventListener("scroll", onScroll, { passive: true });
+      } else if (!entry.isIntersecting && listening) {
+        listening = false;
+        window.removeEventListener("scroll", onScroll);
+      }
+    });
+
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      stop();
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

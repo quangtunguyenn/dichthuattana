@@ -76,14 +76,23 @@ export function SectionHeading({
   );
 }
 
-export function Logo({ className = "h-11 w-auto" }: { className?: string }) {
+export function Logo({
+  className = "h-11 w-auto",
+  eager = false,
+}: {
+  className?: string;
+  eager?: boolean;
+}) {
   return (
     <Image
       src="/img/logo.png"
       alt="Tân Á"
       width={505}
       height={267}
-      priority
+      // Logo hiển thị rộng tối đa ~128px (header ~83px, vé marquee 128px, footer ~121px).
+      // Cùng một `sizes` cho mọi chỗ -> một URL duy nhất, tải một lần thay vì bản 640/1080px.
+      sizes="128px"
+      loading={eager ? "eager" : "lazy"}
       className={className}
     />
   );

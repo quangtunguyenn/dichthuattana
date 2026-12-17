@@ -15,6 +15,7 @@ import { mapLink, site, type OfficeKey } from "@/content/site";
 import { Icon } from "./Icon";
 import { LangToggle } from "./LangToggle";
 import { LeadForm } from "./LeadForm";
+import { DESKTOP, MediaImage, MOBILE } from "./MediaImage";
 import { MobileMenu } from "./MobileMenu";
 import {
   CountUp,
@@ -116,7 +117,7 @@ function Header({ t, setLocale }: LangProps) {
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
       <Container className="relative flex h-18 items-center justify-between gap-4">
         <a href="#" aria-label="Tân Á" className="shrink-0">
-          <Logo className="h-11 w-auto" />
+          <Logo className="h-11 w-auto" eager />
         </a>
         <nav className="hidden lg:block" aria-label="Main">
           <ul className="flex items-center gap-7 text-[15px] font-medium text-ink">
@@ -175,12 +176,14 @@ function Hero({ t }: { t: Dictionary }) {
     <section className="relative isolate overflow-hidden bg-blue-900 text-white">
       {/* Mobile: ảnh hero làm nền mờ */}
       <div aria-hidden className="absolute inset-0 -z-10 lg:hidden">
-        <Image
+        <MediaImage
+          media={MOBILE}
           src="/images/hero-image.jpg"
           alt=""
           fill
-          priority
-          sizes="(max-width: 1023px) 100vw, 1px"
+          preload
+          fetchPriority="high"
+          sizes="100vw"
           className="scale-110 object-cover object-top opacity-25 blur-[6px]"
         />
         <div className="absolute inset-0 bg-linear-to-b from-blue-900/70 via-blue-900/85 to-blue-900" />
@@ -242,14 +245,16 @@ function Hero({ t }: { t: Dictionary }) {
           <div aria-hidden className="relative mx-auto mt-12 w-[min(78%,330px)] animate-fade-up [animation-delay:500ms] lg:hidden">
             <div className="animate-float-slow">
               <div className="relative aspect-735/1000 rotate-2 overflow-hidden rounded-3xl shadow-2xl shadow-black/50 ring-1 ring-white/20">
-                <Image
+                <MediaImage
+                  media={MOBILE}
                   src="/images/hero-image.jpg"
                   alt=""
                   fill
-                  sizes="(max-width: 1023px) 330px, 1px"
+                  // Cùng sizes với ảnh nền mobile ở trên -> cùng URL, trình duyệt chỉ tải một lần
+                  sizes="100vw"
                   className="object-cover"
                 />
-                              </div>
+              </div>
             </div>
             <div className="absolute bottom-[8%] -left-[14%] flex animate-float items-center gap-3 rounded-xl bg-white px-4 py-2.5 text-ink shadow-xl shadow-black/30 ">
               <span className="flex size-10 items-center justify-center rounded-lg bg-brand text-white">
@@ -280,11 +285,13 @@ function Hero({ t }: { t: Dictionary }) {
           >
             <div className="animate-float-slow">
               <div className="relative aspect-735/1000 rotate-3 overflow-hidden rounded-[28px] shadow-2xl shadow-black/50 ring-1 ring-white/20">
-                <Image
+                <MediaImage
+                  media={DESKTOP}
                   src="/images/hero-image.jpg"
                   alt=""
                   fill
-                  priority
+                  preload
+                  fetchPriority="high"
                   sizes="390px"
                   className="object-cover"
                   style={{
@@ -702,7 +709,8 @@ function CountryMobile({ item, index, c }: { item: CountryItem; index: number; c
   return (
     <div className="relative isolate overflow-hidden bg-blue-950 lg:hidden">
       <div className="absolute inset-x-0 top-0 -z-10 h-[520px] sm:h-[620px]">
-        <Image
+        <MediaImage
+          media={MOBILE}
           src={item.image.replace(".webp", "-mobile.webp")}
           alt={item.imageAlt}
           fill
@@ -794,23 +802,20 @@ function PinnedCountry({
               "inset(calc((1 - var(--q, 1)) * 10%) calc((1 - var(--q, 1)) * 12%) round calc((1 - var(--q, 1)) * 40px))",
           }}
         >
-          {/* Ảnh dọc riêng cho mobile, ảnh ngang 1920px cho desktop; zoom nhẹ để ảnh không bị vỡ */}
-          {[
-            { src: item.image.replace(".webp", "-mobile.webp"), cls: "lg:hidden", sizes: "100vw" },
-            { src: item.image.replace(".webp", "-hd.webp"), cls: "max-lg:hidden", sizes: "100vw" },
-          ].map((img) => (
-            <Image
-              key={img.src}
-              src={img.src}
-              alt={item.imageAlt}
-              fill
-              quality={90}
-              loading="eager"
-              sizes={img.sizes}
-              className={`object-cover will-change-transform ${img.cls} ${item.image.includes("china") && img.cls === "max-lg:hidden" ? "origin-top object-top" : "object-center"}`}
-              style={{ transform: "scale(calc(1.12 - var(--q, 1) * 0.06 - var(--p, 0) * 0.06))" }}
-            />
-          ))}
+          {/* Khối ghim chỉ hiện từ lg trở lên (mobile dùng CountryMobile): ảnh ngang HD, chỉ tải trên desktop;
+              zoom nhẹ để ảnh không bị vỡ */}
+          <MediaImage
+            media={DESKTOP}
+            src={item.image.replace(".webp", "-hd.webp")}
+            alt={item.imageAlt}
+            fill
+            quality={90}
+            loading="eager"
+            fetchPriority="low"
+            sizes="100vw"
+            className={`object-cover will-change-transform max-lg:hidden ${item.image.includes("china") ? "origin-top object-top" : "object-center"}`}
+            style={{ transform: "scale(calc(1.12 - var(--q, 1) * 0.06 - var(--p, 0) * 0.06))" }}
+          />
           <div className="absolute inset-0 bg-linear-to-r from-blue-950/90 via-blue-950/45 to-blue-950/5 max-lg:bg-linear-to-t max-lg:from-blue-950 max-lg:via-blue-950/70 max-lg:to-blue-950/10" />
         </div>
 
