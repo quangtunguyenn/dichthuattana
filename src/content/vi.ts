@@ -306,7 +306,7 @@ export const vi: Dictionary = {
   },
   network: {
     eyebrow: "Hệ thống văn phòng",
-    title: "3 văn phòng trải dài Bắc – Trung – Nam",
+    title: "3 văn phòng trải dài Bắc\u00a0–\u00a0Trung\u00a0–\u00a0Nam",
     subtitle: "Ở cả ba miền đều có văn phòng Tân Á để bạn nộp và nhận giấy tờ trực tiếp. Chưa tiện ghé, bạn có thể được tư vấn trước qua điện thoại hoặc Zalo.",
     regions: { hanoi: "Miền Bắc", danang: "Miền Trung", hcm: "Miền Nam" },
     paracel: "QĐ. Hoàng Sa",

@@ -287,7 +287,7 @@ export const en: Dictionary = {
   },
   network: {
     eyebrow: "Our offices",
-    title: "3 offices across North, Central and South Vietnam",
+    title: "3 offices across North, Central and South\u00a0Vietnam",
     subtitle: "Drop off and collect your documents in person at an office in each region. Not ready to visit? Get advice first by phone or Zalo.",
     regions: { hanoi: "North", danang: "Central", hcm: "South" },
     paracel: "Hoang Sa Is.",
